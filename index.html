@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0F172A">
+<title>The Chaney Group | Land Buyer Qualification Diagnostic</title>
+<style>
+:root{
+  --navy:#0F172A;--navy2:#1B2940;--gold:#B79A63;
+  --gold-light:#D9C9A7;--cream:#F7F5EF;--white:#fff;
+  --ink:#273142;--muted:#747B85;--line:#E8E3D9;
+  --soft:#F8F6F1;--warning:#805D3D;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--cream);color:var(--ink);
+  font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  line-height:1.6
+}
+.page{width:min(100% - 30px,780px);margin:auto;padding:28px 0 55px}
+.brandline{
+  display:flex;align-items:center;gap:11px;margin:0 0 25px;
+  color:var(--muted);font-size:10px;letter-spacing:.2em;text-transform:uppercase
+}
+.brandline:before{content:"";width:27px;height:1px;background:var(--gold)}
+.hero{
+  position:relative;overflow:hidden;background:var(--navy);color:white;
+  padding:clamp(28px,6vw,50px);border-radius:4px
+}
+.hero:after{
+  content:"";position:absolute;width:230px;height:230px;right:-110px;top:-120px;
+  border:1px solid rgba(183,154,99,.35);border-radius:50%;
+  box-shadow:0 0 0 25px rgba(183,154,99,.04),0 0 0 50px rgba(183,154,99,.025)
+}
+.eyebrow{
+  color:var(--gold-light);font-size:10px;letter-spacing:.2em;
+  text-transform:uppercase;margin:0 0 14px
+}
+h1{
+  font:400 clamp(34px,7vw,52px)/1.1 Georgia,"Times New Roman",serif;
+  letter-spacing:-.035em;max-width:600px;margin:0 0 17px
+}
+.hero-copy{color:#D5DAE2;font-size:14px;max-width:590px;margin:0}
+.hero-meta{
+  display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:25px;padding-top:17px;
+  border-top:1px solid rgba(255,255,255,.14);color:#C7CED8;font-size:10px
+}
+.intro{margin:32px 0 17px}
+.intro h2,.result-title{
+  color:var(--navy);font:400 26px/1.2 Georgia,"Times New Roman",serif;
+  margin:0 0 8px
+}
+.intro p{color:var(--muted);font-size:13px;margin:0}
+.panel,.result{
+  background:var(--white);border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 16px 45px rgba(15,23,42,.055);
+  padding:clamp(20px,4vw,31px)
+}
+.period{padding-bottom:22px;margin-bottom:23px;border-bottom:1px solid var(--line)}
+label{display:block;color:var(--navy);font-size:12px;font-weight:650;margin-bottom:7px}
+.hint{color:var(--muted);font-size:11px;margin:-2px 0 9px}
+input{
+  display:block;width:100%;height:47px;padding:11px 13px;
+  border:1px solid #DDD9D0;border-radius:3px;background:#FFFEFC;
+  color:var(--navy);font:14px inherit;outline:none
+}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(183,154,99,.12)}
+input::placeholder{color:#A5A49F}
+.stages{display:grid;gap:19px}
+.stage{
+  display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:14px;align-items:end
+}
+.stage-no{display:block;color:var(--gold);font-size:10px;letter-spacing:.16em;margin-bottom:4px}
+.stage label{margin:0}
+.stage input{text-align:right}
+.measure-note{
+  margin-top:24px;padding:14px 15px;background:var(--soft);
+  border-left:2px solid var(--gold);font-size:11px;color:#626A75
+}
+.measure-note strong{color:var(--navy)}
+.primary{
+  display:block;width:100%;min-height:53px;margin-top:24px;padding:14px 18px;
+  border:0;border-radius:3px;background:var(--navy);color:white;
+  font-size:11px;font-weight:650;letter-spacing:.15em;text-transform:uppercase;
+  cursor:pointer;transition:background .2s,transform .2s
+}
+.primary:hover{background:var(--navy2);transform:translateY(-1px)}
+.primary:focus-visible,.action:focus-visible{outline:3px solid #CDB98E;outline-offset:3px}
+.error{
+  display:none;margin-top:15px;padding:12px 14px;background:#FBF5ED;
+  border:1px solid #E8D9C7;color:var(--warning);font-size:12px
+}
+.result{display:none;margin-top:20px;border-top:3px solid var(--gold);scroll-margin-top:15px}
+.result.show{display:block}
+.kicker{color:var(--gold);font-size:10px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:8px}
+.result-title{font-size:29px;margin-bottom:17px}
+.result-section{padding:18px 0;border-top:1px solid var(--line)}
+.result-section h3{
+  color:var(--navy);font-size:10px;letter-spacing:.14em;
+  text-transform:uppercase;margin:0 0 12px
+}
+.weakest{font:400 21px/1.3 Georgia,"Times New Roman",serif;color:var(--navy);margin-bottom:13px}
+.metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.metric{background:var(--soft);padding:13px;min-height:83px}
+.metric small{display:block;color:var(--muted);font-size:10px;margin-bottom:5px}
+.metric strong{display:block;color:var(--navy);font:400 25px/1.2 Georgia,serif}
+.meaning{font-size:13px;color:#505966;margin:0}
+.summary{display:grid;gap:11px;margin-top:14px}
+.summary-top{display:flex;justify-content:space-between;gap:10px;font-size:11px}
+.summary-top span:first-child{color:#59616D}
+.summary-top span:last-child{font-weight:650;color:var(--navy);white-space:nowrap}
+.track{height:4px;background:#EEEAE1;border-radius:9px;margin-top:6px;overflow:hidden}
+.fill{height:100%;background:var(--gold)}
+.next{
+  background:var(--soft);padding:15px 16px;color:#515A66;
+  font-size:12px;margin:0
+}
+.next b{display:block;color:var(--navy);font-size:10px;letter-spacing:.13em;text-transform:uppercase;margin-bottom:6px}
+.action-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:19px}
+.action{
+  min-height:47px;padding:12px 10px;border:1px solid var(--navy);
+  border-radius:3px;background:var(--navy);color:white;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  text-decoration:none;font-size:10px;font-weight:650;letter-spacing:.08em;
+  text-transform:uppercase;cursor:pointer
+}
+.action.light{background:white;color:var(--navy)}
+.privacy{color:var(--muted);font-size:10px;line-height:1.65;margin:13px 0 0}
+.footer{
+  margin-top:27px;padding-top:17px;border-top:1px solid #E4DFD4;
+  display:flex;justify-content:space-between;flex-wrap:wrap;gap:9px;
+  color:var(--muted);font-size:10px;letter-spacing:.06em
+}
+.footer strong{color:var(--navy);letter-spacing:.16em}
+@media(max-width:520px){
+  .page{width:calc(100% - 22px);padding-top:19px}
+  .stage{grid-template-columns:minmax(0,1fr) 100px;gap:9px}
+  .stage label{font-size:11px}
+  .stage input{height:44px;padding:9px}
+  .action-row{grid-template-columns:1fr}
+  .footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{transition:none!important}
+}
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="brandline">Shard Media · Buyer Qualification Review</div>
+
+  <header class="hero">
+    <p class="eyebrow">Prepared for The Chaney Group · High Country</p>
+    <h1>Land Buyer Qualification Diagnostic</h1>
+    <p class="hero-copy">
+      A focused review of how land inquiries progress from first contact
+      to documented buyer requirements, property tours, and written offers.
+    </p>
+    <div class="hero-meta">
+      <span>Six-stage review</span>
+      <span>High Country land inquiries</span>
+      <span>Local browser calculation</span>
+    </div>
+  </header>
+
+  <section class="intro">
+    <h2>Review the land buyer pipeline</h2>
+    <p>
+      Enter the number of unique land-buyer inquiries that reached each
+      stage during the same reporting period. The result highlights the
+      weakest measured transition.
+    </p>
+  </section>
+
+  <section class="panel" aria-label="Land buyer pipeline inputs">
+    <div class="period">
+      <label for="cohort">Reporting period / cohort</label>
+      <p class="hint">Example: Boone & High Country · October 2026</p>
+      <input id="cohort" type="text" maxlength="90"
+        placeholder="Enter reporting period and market" autocomplete="off">
+    </div>
+
+    <div class="stages">
+      <div class="stage">
+        <div><span class="stage-no">STAGE 01</span>
+          <label for="s1">Land Buyer Inquiries Received</label></div>
+        <input id="s1" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="stage">
+        <div><span class="stage-no">STAGE 02</span>
+          <label for="s2">Buyers Successfully Contacted</label></div>
+        <input id="s2" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="stage">
+        <div><span class="stage-no">STAGE 03</span>
+          <label for="s3">Buyers with Requirements Documented</label></div>
+        <input id="s3" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="stage">
+        <div><span class="stage-no">STAGE 04</span>
+          <label for="s4">Buyers with Initial Parcel Questions Triaged</label></div>
+        <input id="s4" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="stage">
+        <div><span class="stage-no">STAGE 05</span>
+          <label for="s5">Property Tours Completed</label></div>
+        <input id="s5" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+      </div>
+      <div class="stage">
+        <div><span class="stage-no">STAGE 06</span>
+          <label for="s6">Written Offers Submitted</label></div>
+        <input id="s6" type="number" min="0" step="1" inputmode="numeric" placeholder="0">
+      </div>
+    </div>
+
+    <div class="measure-note">
+      <strong>Measurement note:</strong> Use the same reporting period and
+      count each unique buyer inquiry once at every stage reached.
+      Requirements may include intended use, location, acreage, budget,
+      access, utilities, and septic questions. “Triaged” means questions
+      were identified for follow-up; it does not mean legal, engineering,
+      zoning, septic, or buildability approval has been verified.
+    </div>
+
+    <button class="primary" id="reveal" type="button">Reveal My Conversion Gap</button>
+    <div class="error" id="error" role="alert" aria-live="polite"></div>
+  </section>
+
+  <section class="result" id="result" aria-live="polite" aria-atomic="true">
+    <div class="kicker">Your diagnostic findings</div>
+    <h2 class="result-title">Land buyer progression</h2>
+
+    <div class="result-section">
+      <h3>01 · Weakest Transition</h3>
+      <div class="weakest" id="weakest">—</div>
+      <div class="metrics">
+        <div class="metric"><small>Conversion rate</small><strong id="rate">—</strong></div>
+        <div class="metric"><small>Did not advance</small><strong id="drop">—</strong></div>
+      </div>
+      <div class="summary" id="summary"></div>
+      <p class="privacy" id="largestDrop"></p>
+    </div>
+
+    <div class="result-section">
+      <h3>02 · What This Means in Practice</h3>
+      <p class="meaning" id="meaning"></p>
+    </div>
+
+    <div class="result-section">
+      <h3>03 · Calm Next Step</h3>
+      <p class="next">
+        <b>Suggested next step</b>
+        If you'd like a second set of eyes on how this stage operates in
+        your workflow, reply to my email with your cohort numbers or a
+        quick note — no obligation.
+      </p>
+    </div>
+
+    <div class="action-row">
+      <a class="action" id="email" href="#">Email My Results</a>
+      <button class="action light" id="copy" type="button">Copy Result Summary</button>
+    </div>
+    <p class="privacy">
+      Your email application will open with a prepared message. Nothing
+      is sent until you review and press Send. All calculations happen
+      locally in this browser. No personal information is requested,
+      uploaded, or stored by this page.
+    </p>
+  </section>
+
+  <p class="privacy" style="margin-top:16px">
+    This is an initial screening indicator, not a final diagnosis.
+    The lowest conversion rate and largest numerical drop-off may identify
+    different stages. Neither proves a buyer was lost or establishes why.
+    Parcel suitability and due diligence require confirmation by the
+    appropriate qualified professionals and public authorities.
+  </p>
+
+  <footer class="footer">
+    <strong>SHARD MEDIA</strong>
+    <span>Revenue Operations · Real Estate</span>
+    <span>Prepared for The Chaney Group</span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const names = [
+    "Land Buyer Inquiries",
+    "Buyers Successfully Contacted",
+    "Requirements Documented",
+    "Initial Parcel Questions Triaged",
+    "Property Tours Completed",
+    "Written Offers Submitted"
+  ];
+
+  const transitions = [
+    {
+      from:"Inquiry",
+      to:"Successful Contact",
+      meaning:"This stage is worth reviewing for response time, clear ownership of new inquiries, and the number of initial contact attempts. An inquiry that receives no successful response cannot move into a buyer conversation."
+    },
+    {
+      from:"Successful Contact",
+      to:"Requirements Documented",
+      meaning:"A buyer may be reached without the team capturing what they actually need. Review whether the conversation records intended use, target area, acreage, budget, timing, and the buyer's essential property requirements."
+    },
+    {
+      from:"Requirements Documented",
+      to:"Initial Parcel Questions Triaged",
+      meaning:"The key question is whether the buyer's stated requirements are translated into an initial list of parcel questions—such as access, utilities, septic, restrictions, or intended use—and referred for proper verification where needed."
+    },
+    {
+      from:"Initial Parcel Questions Triaged",
+      to:"Property Tour",
+      meaning:"Review whether buyers with defined requirements and initial questions are being matched to suitable properties and given a clear next step to arrange a site visit. Triage is not a substitute for professional due diligence."
+    },
+    {
+      from:"Property Tour",
+      to:"Written Offer",
+      meaning:"This stage is worth examining for what happens after the site visit: unresolved buyer questions, parcel due-diligence concerns, price expectations, and whether the next step toward an offer is clearly discussed."
+    }
+  ];
+
+  const $ = id => document.getElementById(id);
+  let latest = "";
+
+  const fmt = n => new Intl.NumberFormat("en-US").format(n);
+  const pct = n => (n * 100).toFixed(1) + "%";
+
+  function fail(message) {
+    $("error").textContent = message;
+    $("error").style.display = "block";
+    $("result").classList.remove("show");
+  }
+
+  function getCounts() {
+    const values = [];
+
+    for (let i = 1; i <= 6; i++) {
+      const raw = $("s" + i).value.trim();
+
+      if (raw === "") {
+        throw new Error("Please enter a whole number for all six stages. Enter 0 where there were no buyers or outcomes.");
+      }
+
+      const n = Number(raw);
+
+      if (!Number.isFinite(n) || !Number.isInteger(n) || n < 0) {
+        throw new Error("Use whole numbers equal to or greater than zero for every stage.");
+      }
+
+      values.push(n);
+    }
+
+    for (let i = 1; i < values.length; i++) {
+      if (values[i] > values[i - 1]) {
+        throw new Error(
+          names[i] + " cannot be greater than " + names[i - 1] +
+          ". Check that all figures use the same buyer cohort, period, and counting method."
+        );
+      }
+    }
+
+    return values;
+  }
+
+  function render(values) {
+    const rows = transitions.map((t, i) => ({
+      ...t,
+      rate: values[i] === 0 ? null : values[i + 1] / values[i],
+      drop: values[i] - values[i + 1],
+      index: i
+    }));
+
+    const measurable = rows.filter(r => r.rate !== null);
+    const weakest = measurable.length
+      ? measurable.reduce((a, b) => b.rate < a.rate ? b : a)
+      : null;
+
+    const largest = rows.reduce((a, b) => b.drop > a.drop ? b : a);
+
+    $("summary").innerHTML = "";
+
+    rows.forEach(r => {
+      const wrap = document.createElement("div");
+      const top = document.createElement("div");
+      const left = document.createElement("span");
+      const right = document.createElement("span");
+      const track = document.createElement("div");
+      const fill = document.createElement("div");
+
+      top.className = "summary-top";
+      track.className = "track";
+      fill.className = "fill";
+
+      left.textContent = r.from + " → " + r.to;
+      right.textContent = r.rate === null ? "Not calculable" : pct(r.rate);
+      fill.style.width = r.rate === null ? "0%" : (r.rate * 100) + "%";
+
+      top.append(left, right);
+      track.appendChild(fill);
+      wrap.append(top, track);
+      $("summary").appendChild(wrap);
+    });
+
+    if (weakest) {
+      $("weakest").textContent = weakest.from + " → " + weakest.to;
+      $("rate").textContent = pct(weakest.rate);
+      $("drop").textContent = fmt(weakest.drop);
+      $("meaning").textContent = weakest.meaning;
+    } else {
+      $("weakest").textContent = "Insufficient starting volume";
+      $("rate").textContent = "—";
+      $("drop").textContent = "—";
+      $("meaning").textContent =
+        "The first stage is zero, so no conversion rate can be calculated. Confirm the reporting period and whether land inquiries are being recorded consistently.";
+    }
+
+    if (values[0] === 0) {
+      $("meaning").textContent =
+        "There are no land-buyer inquiries in this cohort. A conversion rate cannot be calculated from a zero starting point. First confirm the reporting period and whether inquiries are being recorded consistently.";
+    }
+
+    $("largestDrop").textContent =
+      "Largest numerical drop-off: " + largest.from + " → " +
+      largest.to + " (" + fmt(largest.drop) +
+      " buyers). This may differ from the weakest conversion rate.";
+
+    const cohort = $("cohort").value.trim() || "Not specified";
+    const lines = [
+      "The Chaney Group | Land Buyer Qualification Diagnostic",
+      "Reporting period: " + cohort,
+      "",
+      "BUYER COHORT COUNTS"
+    ];
+
+    values.forEach((v, i) => lines.push(names[i] + ": " + fmt(v)));
+
+    lines.push("", "TRANSITION RESULTS");
+
+    rows.forEach(r => {
+      lines.push(
+        r.from + " → " + r.to + ": " +
+        (r.rate === null ? "Not calculable (starting stage is zero)" : pct(r.rate)) +
+        " | Did not advance: " + fmt(r.drop)
+      );
+    });
+
+    lines.push(
+      "",
+      weakest
+        ? "Weakest transition: " + weakest.from + " → " + weakest.to +
+          " (" + pct(weakest.rate) + "; " + fmt(weakest.drop) + " did not advance)."
+        : "Weakest transition: Not calculable from the supplied figures.",
+      "Largest numerical drop-off: " + largest.from + " → " + largest.to +
+        " (" + fmt(largest.drop) + ").",
+      "",
+      "Screening note: This is an initial indicator, not proof of lost buyers or the cause. Parcel due diligence requires appropriate professional verification."
+    );
+
+    latest = lines.join("\n");
+
+    const subject = "Land Buyer Qualification Diagnostic — The Chaney Group";
+    const body =
+      "Hi Shahla,\n\nHere are the results from the land buyer diagnostic:\n\n" +
+      latest + "\n\nI'd be open to reviewing the stage identified above.\n\nSusan";
+
+    $("email").href =
+      "mailto:chaneygroupnc@gmail.com?subject=" +
+      encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
+
+    $("result").classList.add("show");
+
+    setTimeout(() => {
+      $("result").scrollIntoView({
+        behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches
+          ? "auto" : "smooth",
+        block:"start"
+      });
+    }, 80);
+  }
+
+  $("reveal").addEventListener("click", () => {
+    $("error").style.display = "none";
+    $("error").textContent = "";
+    try {
+      render(getCounts());
+    } catch (e) {
+      fail(e.message);
+      $("error").scrollIntoView({behavior:"smooth",block:"nearest"});
+    }
+  });
+
+  $("copy").addEventListener("click", async () => {
+    if (!latest) return;
+    const btn = $("copy");
+
+    try {
+      await navigator.clipboard.writeText(latest);
+      btn.textContent = "Copied";
+    } catch (e) {
+      const box = document.createElement("textarea");
+      box.value = latest;
+      box.style.position = "fixed";
+      box.style.opacity = "0";
+      document.body.appendChild(box);
+      box.select();
+      try {
+        document.execCommand("copy");
+        btn.textContent = "Copied";
+      } catch (_) {
+        btn.textContent = "Copy manually";
+      }
+      box.remove();
+    }
+
+    setTimeout(() => btn.textContent = "Copy Result Summary", 1800);
+  });
+})();
+</script>
+</body>
+</html>
